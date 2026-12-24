@@ -1,5 +1,12 @@
 # Changelog
 
+## PhysioAnalysis 0.6.1
+
+### Validation
+
+- Check the full dimensions of the epoched assay on R 4.7 and earlier,
+  including singleton trial axes after rejection.
+
 ## PhysioAnalysis 0.6.0
 
 - Recheck two-group permutation t tests specified with
