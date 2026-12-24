@@ -1,5 +1,90 @@
 # Changelog
 
+## PhysioAnalysis 0.6.0
+
+- Recheck two-group permutation t tests specified with
+  `spmSnPM(groups = ...)`. Earlier versions ignored the labels and
+  tested the pooled mean against zero. Explicit factor levels now
+  determine the direction. Missing, conflicting and overlapping group
+  assignments fail.
+
+- [`clusterPermutationTest()`](https://x-biosignal.github.io/PhysioAnalysis/reference/clusterPermutationTest.md)
+  keeps opposite signs in separate clusters and counts the observation
+  in Monte Carlo p-values. Seeded cluster-mass tests now use the same
+  draws across worker counts. Recompute earlier cluster results,
+  especially zero p-values and sign changes.
+
+- [`correctPValues()`](https://x-biosignal.github.io/PhysioAnalysis/reference/correctPValues.md)
+  preserves outcome labels and accepts `n` for the planned family size
+  when some tests are unavailable.
+
+- Hilbert outputs inherit the input sampling rate. Epoch windows, trial
+  averages and their processing history use the source clock and
+  software identity.
+
+- `bandPower(boundary = "partition")` counts shared endpoints once and
+  supports matching EEG band definitions. Inclusive endpoints remain the
+  default. Zero-power channels now have zero relative power.
+
+- Spectrograms, wavelets and band power respect per-assay sampling
+  rates. Spectrograms use elapsed sample times and correctly scale the
+  highest positive frequency in odd windows. Invalid windows produce an
+  error.
+
+- [`effectSize()`](https://x-biosignal.github.io/PhysioAnalysis/reference/effectSize.md)
+  now applies the exact Hedges correction to the point estimate and
+  keeps the noncentral t interval on the population effect scale.
+  Recompute previously corrected intervals. Paired effects use complete
+  differences. Glass intervals use the updated unequal-variance
+  implementation of
+  [`PhysioExperiment::cohensD()`](https://rdrr.io/pkg/PhysioExperiment/man/cohensD.html).
+
+- [`tTestEpochs()`](https://x-biosignal.github.io/PhysioAnalysis/reference/tTestEpochs.md)
+  reports pointwise contrasts, standard errors, intervals, effective
+  sample sizes and degrees of freedom. Opposite-direction one-sided
+  tests with zero standard error no longer report p = 0.
+  [`anovaEpochs()`](https://x-biosignal.github.io/PhysioAnalysis/reference/anovaEpochs.md)
+  omits tests at points that lose a whole group.
+
+- Epoch inference preserves singleton axes. Condition masks now
+  consistently select the epochs to resample, and repeated or
+  overlapping indices are rejected to prevent accidental duplicate
+  observations.
+
+- plotERP() now resolves channel labels from column metadata, accepts a
+  single trial without a confidence band, and rejects fractional or
+  ambiguous channel selectors. The plot uses the number of observed
+  trials at each sample for its interval and the current ggplot2 line
+  width argument.
+
+- epochData() now respects positive start times. Event windows,
+  baselines and epochTimes() use the same rounded sample grid. Recompute
+  previously extracted post-event windows and check their latency axes.
+
+- Selecting rows and averaging epochs now preserve event-relative times.
+  Variable-length epochs use the end sample of each trial and trim
+  padding after invalid or rejected trials are removed.
+
+- [`bandPower()`](https://x-biosignal.github.io/PhysioAnalysis/reference/bandPower.md)
+  now integrates Welch spectral density using the bin width. Recompute
+  absolute power when the previous bin width differed from 1 Hz. The
+  default segment is still 256 samples. Set `nperseg` to compare bands
+  at a common frequency resolution across sampling rates.
+
+- Short signals use their actual length for Welch scaling. Odd-length
+  segments in
+  [`bandPower()`](https://x-biosignal.github.io/PhysioAnalysis/reference/bandPower.md)
+  and
+  [`specparam()`](https://x-biosignal.github.io/PhysioAnalysis/reference/specparam.md)
+  now include the negative-frequency partner of the highest positive bin
+  at the correct frequency.
+
+- [`bandPower()`](https://x-biosignal.github.io/PhysioAnalysis/reference/bandPower.md)
+  and
+  [`waveletTransform()`](https://x-biosignal.github.io/PhysioAnalysis/reference/waveletTransform.md)
+  accept `assay_name` to select a stored preprocessing result. By
+  default both still read the first assay.
+
 ## PhysioAnalysis 0.5.30
 
 ### Documentation
@@ -452,26 +537,26 @@ the other statistical methods (no new dependency — PhysioAnalysis
 already imports PhysioCore):
 
 - Reliability / agreement:
-  [`icc()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/icc.html),
-  [`sem()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/sem.html),
-  [`mdc()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/mdc.html),
-  [`blandAltman()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/blandAltman.html),
-  [`cohensD()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/cohensD.html),
-  [`etaSquared()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/etaSquared.html)
+  [`icc()`](https://rdrr.io/pkg/PhysioExperiment/man/icc.html),
+  [`sem()`](https://rdrr.io/pkg/PhysioExperiment/man/sem.html),
+  [`mdc()`](https://rdrr.io/pkg/PhysioExperiment/man/mdc.html),
+  [`blandAltman()`](https://rdrr.io/pkg/PhysioExperiment/man/blandAltman.html),
+  [`cohensD()`](https://rdrr.io/pkg/PhysioExperiment/man/cohensD.html),
+  [`etaSquared()`](https://rdrr.io/pkg/PhysioExperiment/man/etaSquared.html)
   (scalar) and
-  [`waveformCMC()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/waveformCMC.html),
-  [`waveformICC()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/waveformICC.html),
-  [`waveformReliability()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/waveformReliability.html)
+  [`waveformCMC()`](https://rdrr.io/pkg/PhysioExperiment/man/waveformCMC.html),
+  [`waveformICC()`](https://rdrr.io/pkg/PhysioExperiment/man/waveformICC.html),
+  [`waveformReliability()`](https://rdrr.io/pkg/PhysioExperiment/man/waveformReliability.html)
   (pointwise waveform reliability).
 - Functional PCA:
-  [`fPCA()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/fPCA.html),
-  [`reconstructFPCA()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/reconstructFPCA.html),
-  [`registerCurves()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/registerCurves.html).
+  [`fPCA()`](https://rdrr.io/pkg/PhysioExperiment/man/fPCA.html),
+  [`reconstructFPCA()`](https://rdrr.io/pkg/PhysioExperiment/man/reconstructFPCA.html),
+  [`registerCurves()`](https://rdrr.io/pkg/PhysioExperiment/man/registerCurves.html).
 - Circular statistics:
-  [`circularSummary()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/circularSummary.html),
-  [`rayleighTest()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/rayleighTest.html),
-  [`watsonWilliamsTest()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/watsonWilliamsTest.html),
-  [`circularLinearCorrelation()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/circularLinearCorrelation.html).
+  [`circularSummary()`](https://rdrr.io/pkg/PhysioExperiment/man/circularSummary.html),
+  [`rayleighTest()`](https://rdrr.io/pkg/PhysioExperiment/man/rayleighTest.html),
+  [`watsonWilliamsTest()`](https://rdrr.io/pkg/PhysioExperiment/man/watsonWilliamsTest.html),
+  [`circularLinearCorrelation()`](https://rdrr.io/pkg/PhysioExperiment/man/circularLinearCorrelation.html).
 
 (The fPCA/circular/waveform implementations were relocated from
 PhysioMoCap down into PhysioCore, and re-exported back into PhysioMoCap

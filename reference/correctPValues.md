@@ -5,19 +5,32 @@ Applies multiple comparison correction to p-values.
 ## Usage
 
 ``` r
-correctPValues(p_values, method = c("fdr", "bonferroni", "holm", "bh", "none"))
+correctPValues(
+  p_values,
+  method = c("fdr", "bonferroni", "holm", "bh", "none"),
+  n = NULL
+)
 ```
 
 ## Arguments
 
 - p_values:
 
-  Matrix or vector of p-values.
+  Matrix or vector of p-values between zero and one inclusive. Missing
+  entries retain their positions. Names and dimension labels are
+  preserved.
 
 - method:
 
   Correction method: "bonferroni", "holm", "fdr" (Benjamini-Hochberg),
   "bh" (alias for fdr), or "none".
+
+- n:
+
+  Optional family size. Defaults to the number of non-missing p-values.
+  Specify the full planned family size to count unavailable tests in the
+  correction. See
+  [`stats::p.adjust()`](https://rdrr.io/r/stats/p.adjust.html).
 
 ## Value
 

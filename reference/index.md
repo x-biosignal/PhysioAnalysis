@@ -191,7 +191,7 @@
 - [`spmTTest()`](https://x-biosignal.github.io/PhysioAnalysis/reference/spmTTest.md)
   : Statistical Parametric Mapping (SPM1D) for Biomechanics
 - [`tTestEpochs()`](https://x-biosignal.github.io/PhysioAnalysis/reference/tTestEpochs.md)
-  : Statistical Testing for PhysioExperiment
+  : Pointwise t-test across epochs
 - [`temporalStability()`](https://x-biosignal.github.io/PhysioAnalysis/reference/temporalStability.md)
   : Compute temporal stability of network
 - [`tfce()`](https://x-biosignal.github.io/PhysioAnalysis/reference/tfce.md)

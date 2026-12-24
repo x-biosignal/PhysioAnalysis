@@ -5,7 +5,15 @@ Extracts power in specified frequency bands.
 ## Usage
 
 ``` r
-bandPower(x, bands = NULL, method = c("welch", "wavelet"), relative = FALSE)
+bandPower(
+  x,
+  bands = NULL,
+  method = c("welch", "wavelet"),
+  relative = FALSE,
+  assay_name = NULL,
+  nperseg = 256L,
+  boundary = c("inclusive", "partition")
+)
 ```
 
 ## Arguments
@@ -25,13 +33,47 @@ bandPower(x, bands = NULL, method = c("welch", "wavelet"), relative = FALSE)
 
 - relative:
 
-  If TRUE, returns relative power (proportion of total).
+  If TRUE, divide each band by the sum across the requested bands within
+  each channel. Zero total power gives zeros.
+
+- assay_name:
+
+  Name of the input assay. The default uses the first assay. Its
+  sampling rate tag takes precedence over the main rate.
+
+- nperseg:
+
+  Welch segment length in samples (default 256, at least 3). Shorter
+  recordings use their full length. Ignored for wavelets.
+
+- boundary:
+
+  With "inclusive" both endpoints count. With "partition"
+  non-overlapping bands assign a shared endpoint to the band starting
+  there. This matches EEG quantitative power for the same bands and
+  Welch windows.
 
 ## Value
 
 A `data.frame` with one row per channel and columns for the channel name
 and power in each frequency band. If `relative = TRUE`, values represent
 the proportion of total power.
+
+## Details
+
+Welch power is the sum of the one-sided spectral density in each band
+multiplied by the frequency spacing in Hz, giving squared signal units.
+Segments use a Hann window with 50 percent overlap rounded down. A bin
+on a shared boundary contributes to both bands by default. Use the same
+segment duration across sampling rates for comparable frequency
+resolution, for example `nperseg = 2 * samplingRate(x)` for two seconds.
+Wavelet power is the mean squared magnitude of the Morlet coefficients
+over the selected frequencies and times. Empty wavelet bands return NA
+and are excluded from the relative power denominator.
+
+For a three-dimensional assay (time by channel by sample), Welch uses
+the average waveform across samples and the wavelet method uses the
+first sample. To obtain power for each sample, analyze each separately.
 
 ## References
 
@@ -71,4 +113,8 @@ head(bp)
 
 # Compute relative band power
 bp_rel <- bandPower(pe, relative = TRUE)
+
+# Name the input explicitly when several assays are present
+SummarizedExperiment::assay(pe, "scaled") <- SummarizedExperiment::assay(pe, "raw") / 2
+bp_scaled <- bandPower(pe, assay_name = "scaled")
 ```

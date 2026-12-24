@@ -59,7 +59,7 @@ mass-univariate
 [`findSignificantWindows()`](https://x-biosignal.github.io/PhysioAnalysis/reference/findSignificantWindows.md);
 effect sizes
 [`effectSize()`](https://x-biosignal.github.io/PhysioAnalysis/reference/effectSize.md),
-[`cohensD()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/cohensD.html),
+[`cohensD()`](https://rdrr.io/pkg/PhysioExperiment/man/cohensD.html),
 [`rankBiserial()`](https://x-biosignal.github.io/PhysioAnalysis/reference/rankBiserial.md),
 [`cliffsDelta()`](https://x-biosignal.github.io/PhysioAnalysis/reference/cliffsDelta.md);
 inference helpers

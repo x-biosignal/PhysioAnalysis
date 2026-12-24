@@ -11,7 +11,8 @@ waveletTransform(
   n_cycles = 7,
   channel = 1L,
   sample = 1L,
-  normalization = c("L2", "L1")
+  normalization = c("L2", "L1"),
+  assay_name = NULL
 )
 ```
 
@@ -43,6 +44,10 @@ waveletTransform(
   of sum of squared absolute values) or `"L1"` (divides by sum of
   absolute values). L2 normalization preserves energy across frequencies
   and is preferred for power comparisons.
+
+- assay_name:
+
+  Name of the input assay. The default uses the first assay.
 
 ## Value
 

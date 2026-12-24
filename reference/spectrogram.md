@@ -57,7 +57,7 @@ A list with the following components:
 
 - times:
 
-  Numeric vector of time points in seconds
+  Window centres in seconds from the first sample at zero
 
 - sampling_rate:
 

@@ -1,11 +1,11 @@
 # Non-parametric (permutation) SPM
 
 Builds the permutation distribution of the field-maximum statistic to
-obtain a distribution-free critical threshold with strong FWER control
-(Nichols & Holmes 2002), plus permutation cluster- and set-level
-p-values. This is the validity cross-check for the parametric RFT
-thresholds: as the field smoothness grows the permutation threshold
-converges to the RFT threshold.
+obtain a field-wise critical threshold (Nichols & Holmes 2002). Each
+point and each cluster peak is compared with the field maximum. Cluster
+p-values therefore refer to peak height. Two-sample label permutations
+require exchangeable observations under the null. One-sample sign flips
+require symmetric observations.
 
 ## Usage
 
@@ -34,7 +34,9 @@ spmSnPM(
 - groups:
 
   Grouping factor (one per observation) for `F` or `T2`, or a two-sample
-  `t`.
+  `t`. For t, the contrast is the first minus the second observed factor
+  level after unused levels are dropped. Set factor levels explicitly to
+  control the direction. Supply either group labels or indices.
 
 - group1, group2:
 
@@ -47,7 +49,8 @@ spmSnPM(
 
 - n_permutations:
 
-  Number of random permutations (default 1000).
+  Size of the reference distribution (default 1000), including one copy
+  of the observed statistic.
 
 - alpha:
 
@@ -69,8 +72,8 @@ spmSnPM(
 
 A list of class `"spm_result"` (`test_type = "snpm"`) with the observed
 statistic field, the permutation `threshold`, `clusters` with
-permutation p-values, pointwise permutation `p_values`, and the
-`perm_max` distribution.
+permutation p-values, maximum-adjusted `p_values`, and the `perm_max`
+distribution.
 
 ## References
 

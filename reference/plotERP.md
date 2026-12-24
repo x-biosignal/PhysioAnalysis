@@ -1,6 +1,6 @@
 # Plot event-related potential (ERP) waveform
 
-Generates an ERP plot from epoched data.
+Plots the trial mean for the first sample of a 4D epoched assay.
 
 ## Usage
 

@@ -26,11 +26,13 @@ epochData(
 
 - tmin:
 
-  Time before event onset in seconds (negative for pre-stimulus).
+  Start time in seconds relative to the event, rounded to the nearest
+  sample. Positive values start after onset.
 
 - tmax:
 
-  Time after event onset in seconds.
+  End time in seconds relative to the event, rounded to the nearest
+  sample, or the name of an end event.
 
 - event_type:
 

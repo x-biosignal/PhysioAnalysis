@@ -2,7 +2,15 @@
 
 Performs cluster-based permutation testing for multiple comparison
 correction. Identifies clusters of significant effects and computes
-cluster-level p-values.
+cluster-level p-values. Two-sided clusters connect only points with the
+same sign. The largest absolute cluster mass across both directions
+defines the reference statistic. With B random draws and b values at
+least as extreme as the observation, the Monte Carlo p-value is (b + 1)
+/ (B + 1). The mask uses p \< 0.05. The unit of inference is the
+cluster. Its extent does not establish the exact onset or location of
+the effect. Use independent exchangeable epochs for label shuffling, or
+symmetric observations for one-sample sign flips. Aggregate repeated
+trials within participants for population inference.
 
 ## Usage
 
@@ -40,7 +48,8 @@ clusterPermutationTest(
 
 - n_permutations:
 
-  Number of permutations (default: 1000).
+  Number of random draws (default: 1000). At least 20 draws are needed
+  to obtain a p-value strictly below 0.05.
 
 - cluster_threshold:
 
@@ -56,8 +65,9 @@ clusterPermutationTest(
 
 - n_cores:
 
-  Number of cores for parallel processing. Default NULL uses sequential
-  processing. Set to parallel::detectCores() - 1 for maximum speed.
+  Number of cores for cluster mass. Default NULL runs sequentially.
+  Random draws are generated in the calling process, so a fixed seed
+  gives identical results across worker counts. TFCE runs serially.
 
 - method:
 

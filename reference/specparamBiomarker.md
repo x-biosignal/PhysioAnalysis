@@ -2,7 +2,7 @@
 
 Wraps a specparam aperiodic parameter (by default the exponent) for one
 channel as a reliability-characterised
-[`PhysioBiomarker`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/PhysioBiomarker.html).
+[`PhysioBiomarker`](https://rdrr.io/pkg/PhysioExperiment/man/PhysioBiomarker.html).
 
 ## Usage
 
@@ -39,12 +39,12 @@ specparamBiomarker(
 ## Value
 
 A
-[`PhysioBiomarker`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/PhysioBiomarker.html).
+[`PhysioBiomarker`](https://rdrr.io/pkg/PhysioExperiment/man/PhysioBiomarker.html).
 
 ## See also
 
 [`specparam()`](https://x-biosignal.github.io/PhysioAnalysis/reference/specparam.md),
-[`PhysioExperiment::physioBiomarker()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/physioBiomarker-constructor.html)
+[`PhysioExperiment::physioBiomarker()`](https://rdrr.io/pkg/PhysioExperiment/man/physioBiomarker-constructor.html)
 
 ## Examples
 

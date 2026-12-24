@@ -30,7 +30,8 @@ bootstrapCI(
 
 - condition:
 
-  Epoch indices to include. If NULL, uses all epochs.
+  Epoch indices or a logical mask with one entry per epoch. If NULL,
+  uses all epochs. Resampling uses only the selected epochs.
 
 - seed:
 

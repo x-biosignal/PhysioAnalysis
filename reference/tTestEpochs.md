@@ -1,8 +1,12 @@
-# Statistical Testing for PhysioExperiment
+# Pointwise t-test across epochs
 
-Functions for statistical analysis of physiological signal data,
-including t-tests, ANOVA, cluster-based permutation tests, and effect
-sizes. Pointwise t-test across epochs
+Performs t-tests at each time point and channel, comparing epochs
+against a baseline or between two conditions. Each epoch is an
+independent observation, or one member of an ordered pair. For
+population inference, aggregate repeated trials within participant
+first. Intervals are pointwise. With zero standard error the test uses
+the limiting direction (and p = 1 for a tie), and returns missing
+interval limits.
 
 ## Usage
 
@@ -14,7 +18,8 @@ tTestEpochs(
   mu = 0,
   paired = FALSE,
   alternative = c("two.sided", "less", "greater"),
-  var.equal = FALSE
+  var.equal = FALSE,
+  conf_level = 0.95
 )
 ```
 
@@ -35,7 +40,7 @@ tTestEpochs(
 
 - mu:
 
-  Value to test against for one-sample t-test (default: 0).
+  Null value for the mean or first minus second mean (default 0).
 
 - paired:
 
@@ -48,6 +53,10 @@ tTestEpochs(
 - var.equal:
 
   Logical; if TRUE, assumes equal variances.
+
+- conf_level:
+
+  Confidence level for the pointwise mean or difference.
 
 ## Value
 
@@ -63,16 +72,24 @@ A list containing:
 
 - df:
 
-  Degrees of freedom
+  Nominal degrees of freedom before exclusions, NA for Welch.
 
 - n1, n2:
 
-  Sample sizes for each condition
+  Selected epoch counts before exclusions.
 
-## Details
+- n1_used, n2_used, df_used:
 
-Performs t-tests at each time point and channel, comparing epochs
-against a baseline or between two conditions.
+  Pointwise counts and degrees of freedom after excluding missing
+  observations or incomplete pairs.
+
+- estimate, std_error:
+
+  Pointwise mean or mean difference and standard error.
+
+- ci_lower, ci_upper:
+
+  Pointwise t interval, one-sided for a one-sided test.
 
 ## References
 

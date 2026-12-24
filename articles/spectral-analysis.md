@@ -113,16 +113,19 @@ plotPSD(pe, channels = 1:2, log_scale = FALSE, freq_range = c(1, 50))
 
 ## Band Power Extraction
 
-The
+The Welch method in
 [`bandPower()`](https://x-biosignal.github.io/PhysioAnalysis/reference/bandPower.md)
-function extracts power within predefined or custom frequency bands.
-This is useful for quantifying activity in standard EEG bands (delta,
-theta, alpha, beta, gamma).
+integrates spectral density in each band to give power in squared signal
+units. To compare recordings sampled at different rates, choose a common
+segment duration. The example uses two seconds per segment for a
+frequency spacing of 0.5 Hz. A frequency bin shared by adjacent bands
+contributes to both.
 
 ``` r
 
-# Extract power in standard EEG bands
-bp <- bandPower(pe, bands = list(
+# Select the stored signal explicitly. Use assay_name = "filtered" after
+# preprocessing when the filter has stored its output under that name.
+bp <- bandPower(pe, assay_name = "raw", nperseg = 2 * sr, bands = list(
   delta = c(1, 4),
   theta = c(4, 8),
   alpha = c(8, 13),
@@ -221,7 +224,7 @@ pe_phase <- instantaneousPhase(pe_hilbert)
 |----|----|----|
 | [`fftSignals()`](https://x-biosignal.github.io/PhysioAnalysis/reference/fftSignals.md) | Magnitude spectrum via FFT | New assay |
 | [`plotPSD()`](https://x-biosignal.github.io/PhysioAnalysis/reference/plotPSD.md) | Power spectral density visualization | ggplot |
-| [`bandPower()`](https://x-biosignal.github.io/PhysioAnalysis/reference/bandPower.md) | Power in frequency bands | List |
+| [`bandPower()`](https://x-biosignal.github.io/PhysioAnalysis/reference/bandPower.md) | Power in frequency bands | Data frame |
 | [`spectrogram()`](https://x-biosignal.github.io/PhysioAnalysis/reference/spectrogram.md) | STFT time-frequency analysis | List |
 | [`waveletTransform()`](https://x-biosignal.github.io/PhysioAnalysis/reference/waveletTransform.md) | Wavelet time-frequency analysis | List |
 | [`hilbertTransform()`](https://x-biosignal.github.io/PhysioAnalysis/reference/hilbertTransform.md) | Analytic signal via Hilbert transform | New assay |

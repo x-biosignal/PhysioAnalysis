@@ -38,7 +38,12 @@ A list containing:
 
 - df_within:
 
-  Within-group degrees of freedom
+  Nominal within-group degrees of freedom.
+
+- df_within_used:
+
+  Pointwise within-group degrees of freedom after exclusions. Tests are
+  missing if a group has no observations at that point.
 
 - group_means:
 
