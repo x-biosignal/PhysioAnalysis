@@ -1,0 +1,12 @@
+test_that("analytic signals and sliding epochs keep the original clock", {
+  pe <- PhysioExperiment(assays = list(raw = matrix(sin(1:1000))), samplingRate = 200)
+  pe <- PhysioExperiment::setAssaySamplingRate(pe, "raw", 100)
+  z <- do.call(hilbertTransform, list(pe))
+  z <- instantaneousAmplitude(z)
+  z <- instantaneousPhase(z)
+  expect_equal(unname(PhysioExperiment::assaySamplingRates(z)), rep(100, 4))
+  p <- PhysioExperiment::provenance(z)
+  expect_equal(p$activity, c("hilbertTransform", "instantaneousAmplitude", "instantaneousPhase"))
+  expect_equal(p$package, rep("PhysioAnalysis", 3))
+  expect_equal(PhysioExperiment::samplingRate(epochSliding(pe, window = 1, step = 1)), 100)
+})
